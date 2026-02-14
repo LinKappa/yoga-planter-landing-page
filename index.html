@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yoga Planter – Landing Page</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400&family=Orbitron:wght@400;500;600;700&family=Noto+Serif+TC:wght@300;400;500;600&display=swap');
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* Landing Page Tokens */
+      --color-bg: #2D2D2D;
+      --color-cream: #E8E1D5;
+      --color-gray: #959595;
+      --color-border: #717171;
+      --color-white: #FFFFFF;
+      --color-green: #2F6347;
+      --color-overlay: rgba(0, 0, 0, 0.45);
+
+      /* Menu Modal Tokens */
+      --menu-bg: #E8E1D5;
+      --menu-text: #2D2D2D;
+      --menu-text-gray: #717171;
+      --menu-overlay: rgba(0, 0, 0, 0.45);
+
+      /* Fonts */
+      --font-serif: 'Libre Baskerville', Georgia, serif;
+      --font-sans: 'Inter', Helvetica, Arial, sans-serif;
+      --font-tech: 'Orbitron', sans-serif;
+      --font-ming: 'Noto Serif TC', '明體', 'PMingLiU', serif;
+
+      --radius: 4px;
+      --transition: 0.3s ease;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--color-cream);
+      background-color: var(--color-bg);
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--color-bg);
+    }
+
+    .hero-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* ===== HEADER / NAVIGATION ===== */
+    .header {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16%;
+      background: transparent;
+    }
+
+    /* Hamburger Icon (links) */
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 8px 0;
+      z-index: 101;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 1px;
+      background-color: var(--color-bg);
+      transition: opacity var(--transition);
+    }
+
+    .hamburger:hover span {
+      opacity: 0.7;
+    }
+
+    /* Logo (mittig) */
+    .logo {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+    }
+
+    .logo img {
+      width: 125px;
+      height: 125px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    /* Header rechts: Booking | Contact */
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .header-right a {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-bg);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: opacity var(--transition);
+      cursor: pointer;
+    }
+
+    .header-right a:hover {
+      opacity: 0.7;
+    }
+
+    /* ===== BRAND NAME (zentriert) ===== */
+    .brand-name {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .brand-name-chinese {
+      font-family: var(--font-ming);
+      font-size: clamp(28px, 7vw, 84px);
+      font-weight: 400;
+      color: var(--color-bg);
+      letter-spacing: 0.15em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .brand-name-divider {
+      height: 1px;
+      background-color: var(--color-bg);
+      margin: 0.4em auto;
+      opacity: 0.6;
+      /* Breite = 100% minus das trailing letter-spacing des letzten Zeichens */
+      width: calc(100% - 0.15em);
+      margin-left: 0;
+    }
+
+    .brand-name-english {
+      font-family: var(--font-serif);
+      font-size: clamp(18px, 4.5vw, 52px);
+      font-weight: 400;
+      color: var(--color-bg);
+      letter-spacing: 0.25em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+
+    /* ================================================================
+       MENU MODAL (Slide-in von links)
+       Basierend auf menu-modal-prototype.html
+       ================================================================ */
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: var(--menu-overlay);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+      z-index: 200;
+      cursor: pointer;
+    }
+
+    .menu-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .menu-panel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 33vw;
+      min-width: 380px;
+      height: 100vh;
+      background-color: var(--menu-bg);
+      z-index: 201;
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 3rem 2.5rem;
+      overflow-y: auto;
+    }
+
+    .menu-panel.open {
+      transform: translateX(0);
+    }
+
+    /* Menu Top Bar – Close links, Language rechts, vertikal zentriert */
+    .menu-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    /* Close Button (X) */
+    .menu-close {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: none;
+      border: none;
+      z-index: 10;
+      position: relative;
+    }
+
+    .menu-close::before,
+    .menu-close::after {
+      content: '';
+      position: absolute;
+      width: 30px;
+      height: 1.5px;
+      background-color: var(--menu-text);
+      border-radius: 0.5px;
+      transition: opacity 0.5s ease;
+    }
+
+    .menu-close::before {
+      transform: rotate(45deg);
+    }
+
+    .menu-close::after {
+      transform: rotate(-45deg);
+    }
+
+    .menu-close:hover::before,
+    .menu-close:hover::after {
+      opacity: 0.7;
+    }
+
+    /* Language Switcher (im Menu Topbar, rechts) */
+    .menu-lang {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .menu-lang a {
+      text-decoration: none;
+      transition: opacity 0.3s ease;
+      cursor: pointer;
+    }
+
+    .menu-lang a:hover {
+      opacity: 0.7;
+    }
+
+    .menu-lang-zh {
+      font-family: var(--font-ming);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--menu-text);
+    }
+
+    .menu-lang-en {
+      font-family: var(--font-tech);
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: 1px;
+      color: var(--menu-text);
+    }
+
+    .menu-lang a.lang-inactive {
+      opacity: 0.35;
+    }
+
+    .menu-lang a.lang-inactive:hover {
+      opacity: 0.55;
+    }
+
+    /* Menu Content – zentriert wie im Prototype */
+    .menu-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Main Menu Links */
+    .menu-main {
+      list-style: none;
+      margin-bottom: 3rem;
+    }
+
+    .menu-main li {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .menu-main li.animate-in {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .menu-main a {
+      font-family: var(--font-serif);
+      font-size: 42px;
+      font-weight: 400;
+      color: var(--menu-text);
+      text-decoration: none;
+      display: block;
+      padding: 0.35rem 0;
+      transition: opacity 0.5s ease;
+      line-height: 1.3;
+    }
+
+    .menu-main a:hover {
+      opacity: 0.6;
+    }
+
+    /* Sub Menu Links */
+    .menu-sub {
+      list-style: none;
+      margin-bottom: 3rem;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .menu-sub.animate-in {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .menu-sub a {
+      font-family: var(--font-sans);
+      font-size: 26px;
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--menu-text);
+      text-decoration: none;
+      display: block;
+      padding: 0.3rem 0;
+      transition: opacity 0.5s ease;
+      line-height: 1.4;
+    }
+
+    .menu-sub a:hover {
+      opacity: 0.6;
+    }
+
+    /* Social Footer */
+    .menu-social {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding-bottom: 1rem;
+      opacity: 0;
+    }
+
+    .menu-social.animate-in {
+      opacity: 1;
+      transition: opacity 0.5s ease;
+    }
+
+    .menu-social a {
+      font-family: var(--font-tech);
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 1.5px;
+      color: var(--menu-text-gray);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: opacity 0.5s ease;
+    }
+
+    .menu-social a:hover {
+      opacity: 0.6;
+    }
+
+
+    /* ================================================================
+       CONTACT MODAL (Slide-in von rechts)
+       ================================================================ */
+    .contact-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--color-overlay);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .contact-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .contact-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 33vw;
+      min-width: 380px;
+      height: 100vh;
+      background-color: var(--color-bg);
+      z-index: 201;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      overflow-y: auto;
+      padding: 3rem 2.5rem;
+    }
+
+    .contact-panel.active {
+      transform: translateX(0);
+    }
+
+    /* Contact Close Button */
+    .contact-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: opacity var(--transition);
+    }
+
+    .contact-close::before,
+    .contact-close::after {
+      content: '';
+      position: absolute;
+      width: 30px;
+      height: 1.5px;
+      background-color: var(--color-cream);
+      border-radius: 0.5px;
+    }
+
+    .contact-close::before {
+      transform: rotate(45deg);
+    }
+
+    .contact-close::after {
+      transform: rotate(-45deg);
+    }
+
+    .contact-close:hover {
+      opacity: 0.7;
+    }
+
+    /* Contact Content */
+    .contact-content {
+      margin-top: 2rem;
+    }
+
+    .contact-headline {
+      font-family: var(--font-serif);
+      font-size: 42px;
+      font-weight: 400;
+      color: var(--color-cream);
+      line-height: 1.25;
+      margin-bottom: 2rem;
+    }
+
+    .contact-divider {
+      width: 100%;
+      height: 1px;
+      background-color: var(--color-border);
+      margin-bottom: 3rem;
+    }
+
+    .contact-subheadline {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--color-cream);
+      margin-bottom: 2.5rem;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-gray);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--color-cream);
+      background: transparent;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    .form-group input:hover,
+    .form-group input:focus,
+    .form-group textarea:hover,
+    .form-group textarea:focus {
+      border-color: var(--color-white);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(149, 149, 149, 0.5);
+    }
+
+    .form-group textarea {
+      min-height: 160px;
+      resize: vertical;
+    }
+
+    .contact-submit {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-bg);
+      background-color: var(--color-cream);
+      border: none;
+      border-radius: var(--radius);
+      padding: 16px 32px;
+      cursor: pointer;
+      transition: background-color var(--transition), color var(--transition);
+      align-self: flex-start;
+      margin-top: 0.5rem;
+    }
+
+    .contact-submit:hover {
+      background-color: var(--color-green);
+      color: var(--color-cream);
+    }
+
+
+    /* ================================================================
+       RESPONSIVE
+       ================================================================ */
+
+    /* Tablet */
+    @media (max-width: 1024px) {
+      .header {
+        padding: 1.5rem 8%;
+      }
+
+      .menu-panel {
+        width: 50vw;
+        min-width: 360px;
+      }
+
+      .contact-panel {
+        width: 50vw;
+        min-width: 360px;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .header {
+        padding: 1.25rem 1.5rem;
+      }
+
+      .logo img {
+        width: 80px;
+        height: 80px;
+      }
+
+      .brand-name-chinese {
+        font-size: clamp(24px, 8vw, 56px);
+      }
+
+      .brand-name-english {
+        font-size: clamp(14px, 4.5vw, 36px);
+      }
+
+      /* Menu Modal Mobile */
+      .menu-panel {
+        width: 100vw;
+        min-width: unset;
+        padding: 2rem 1.5rem;
+      }
+
+      .menu-close {
+        width: 36px;
+        height: 36px;
+      }
+
+      .menu-close::before,
+      .menu-close::after {
+        width: 22px;
+      }
+
+      .menu-lang-zh {
+        font-size: 12px;
+      }
+
+      .menu-lang-en {
+        font-size: 10px;
+      }
+
+      .menu-main a {
+        font-size: 36px;
+      }
+
+      .menu-sub a {
+        font-size: 22px;
+      }
+
+      .menu-content {
+        margin-top: 3rem;
+      }
+
+      /* Contact Modal Mobile */
+      .contact-panel {
+        width: 100vw;
+        min-width: unset;
+        padding: 2rem 1.5rem;
+        right: auto;
+        left: 0;
+        transform: translateX(-100%);
+      }
+
+      .contact-panel.active {
+        transform: translateX(0);
+      }
+
+      .contact-close {
+        width: 36px;
+        height: 36px;
+      }
+
+      .contact-close::before,
+      .contact-close::after {
+        width: 22px;
+      }
+
+      .contact-headline {
+        font-size: 36px;
+        margin-top: 3rem;
+      }
+
+      .contact-subheadline {
+        font-size: 24px;
+      }
+
+      .header-right a {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+      }
+
+      .header-right {
+        gap: 1rem;
+      }
+
+      .header-right a#contactOpen {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <img src="images/hero.jpg" alt="Yoga Planter Hero" class="hero-image">
+
+    <!-- Header / Navigation -->
+    <header class="header">
+      <!-- Hamburger Menu Icon (links, 16% vom Rand) -->
+      <button class="hamburger" id="menuOpen" aria-label="Menü öffnen">
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Logo (mittig, 125px) -->
+      <a href="#" class="logo">
+        <img src="images/logo.png" alt="Yoga Planter Logo">
+      </a>
+
+      <!-- Booking | Contact (rechts, 16% vom Rand) -->
+      <nav class="header-right">
+        <a href="#">Booking</a>
+        <a href="#" id="contactOpen">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Brand Name (zentriert) -->
+    <div class="brand-name">
+      <div class="brand-name-chinese">矮 · 樹 · 瑜 · 伽</div>
+      <div class="brand-name-divider"></div>
+      <div class="brand-name-english">Yoga Planter</div>
+    </div>
+  </section>
+
+
+  <!-- ===== MENU MODAL (aus menu-modal-prototype.html) ===== -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <div class="menu-panel" id="menuPanel">
+    <!-- Menu Top Bar: Close + Language -->
+    <div class="menu-topbar">
+      <button class="menu-close" id="menuClose" aria-label="Menü schließen"></button>
+      <div class="menu-lang">
+        <a href="#" class="menu-lang-zh lang-inactive" data-lang="zh">繁體中文</a>
+        <a href="#" class="menu-lang-en" data-lang="en">English</a>
+      </div>
+    </div>
+
+    <div class="menu-content">
+      <!-- Main Menu -->
+      <ul class="menu-main" id="menuMain">
+        <li><a href="#">Yoga Planter</a></li>
+        <li><a href="#">Teachers</a></li>
+        <li><a href="#">Courses</a></li>
+        <li><a href="#">Community</a></li>
+      </ul>
+
+      <!-- Sub Menu -->
+      <ul class="menu-sub" id="menuSub">
+        <li><a href="#">This Season</a></li>
+        <li><a href="#">Find Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Social Footer -->
+    <div class="menu-social" id="menuSocial">
+      <a href="#" target="_blank" rel="noopener">Facebook</a>
+      <a href="#" target="_blank" rel="noopener">Instagram</a>
+      <a href="#" target="_blank" rel="noopener">Potcast</a>
+      <a href="mailto:hello@yogaplanter.com">E-Mail</a>
+    </div>
+  </div>
+
+
+  <!-- ===== CONTACT MODAL ===== -->
+  <div class="contact-overlay" id="contactOverlay"></div>
+  <aside class="contact-panel" id="contactPanel" role="dialog" aria-label="Contact">
+    <button class="contact-close" id="contactClose" aria-label="Close Contact"></button>
+    <div class="contact-content">
+      <h2 class="contact-headline">Connect<br>With Us</h2>
+      <div class="contact-divider"></div>
+      <p class="contact-subheadline">Send an inquiry</p>
+      <form class="contact-form" onsubmit="return false;">
+        <div class="form-group">
+          <label for="contact-name">Your Name</label>
+          <input type="text" id="contact-name" placeholder="Jane Doe">
+        </div>
+        <div class="form-group">
+          <label for="contact-email">E-Mail</label>
+          <input type="email" id="contact-email" placeholder="jane@example.com">
+        </div>
+        <div class="form-group">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" placeholder="Your message..."></textarea>
+        </div>
+        <button type="submit" class="contact-submit">Send Your Message</button>
+      </form>
+    </div>
+  </aside>
+
+
+  <script>
+    // ===== MENU MODAL (Logik aus menu-modal-prototype.html) =====
+    const menuOpen = document.getElementById('menuOpen');
+    const menuClose = document.getElementById('menuClose');
+    const menuOverlay = document.getElementById('menuOverlay');
+    const menuPanel = document.getElementById('menuPanel');
+    const menuMainItems = document.querySelectorAll('#menuMain li');
+    const menuSub = document.getElementById('menuSub');
+    const menuSocial = document.getElementById('menuSocial');
+
+    function openMenu() {
+      menuPanel.classList.add('open');
+      menuOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      animateMenuItems();
+    }
+
+    function closeMenu() {
+      menuPanel.classList.remove('open');
+      menuOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+      resetMenuItems();
+    }
+
+    function animateMenuItems() {
+      const panelDelay = 500;    // Wait for panel slide-in
+      const stagger = 500;       // Stagger between items
+      const gapDelay = 800;      // Extra delay between main and sub menu
+
+      // Sequential fade-in for main menu items
+      menuMainItems.forEach((item, i) => {
+        setTimeout(() => {
+          item.classList.add('animate-in');
+        }, panelDelay + i * stagger);
+      });
+
+      // After last main item is triggered + its 0.5s transition completes + 0.8s gap
+      const lastMainTrigger = panelDelay + (menuMainItems.length - 1) * stagger;
+      const subStart = lastMainTrigger + 500 + gapDelay;
+
+      // Sub menu fades in as a block
+      setTimeout(() => {
+        menuSub.classList.add('animate-in');
+      }, subStart);
+
+      // Social footer fades in after sub menu
+      setTimeout(() => {
+        menuSocial.classList.add('animate-in');
+      }, subStart + 500);
+    }
+
+    function resetMenuItems() {
+      menuMainItems.forEach(item => item.classList.remove('animate-in'));
+      menuSub.classList.remove('animate-in');
+      menuSocial.classList.remove('animate-in');
+    }
+
+    // Menu Event Listeners
+    menuOpen.addEventListener('click', openMenu);
+    menuClose.addEventListener('click', closeMenu);
+    menuOverlay.addEventListener('click', closeMenu);
+
+
+    // ===== CONTACT MODAL =====
+    const contactOpenBtn = document.getElementById('contactOpen');
+    const contactClose = document.getElementById('contactClose');
+    const contactOverlay = document.getElementById('contactOverlay');
+    const contactPanel = document.getElementById('contactPanel');
+
+    function openContact() {
+      contactOverlay.classList.add('active');
+      contactPanel.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeContact() {
+      contactOverlay.classList.remove('active');
+      contactPanel.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Contact Event Listeners
+    contactOpenBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openContact();
+    });
+    contactClose.addEventListener('click', closeContact);
+    contactOverlay.addEventListener('click', closeContact);
+
+
+    // ===== LANGUAGE SWITCHER =====
+    const langLinks = document.querySelectorAll('.menu-lang a');
+
+    langLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        langLinks.forEach(l => l.classList.add('lang-inactive'));
+        link.classList.remove('lang-inactive');
+      });
+    });
+
+
+    // ===== ESC KEY =====
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (menuPanel.classList.contains('open')) closeMenu();
+        if (contactPanel.classList.contains('active')) closeContact();
+      }
+    });
+  </script>
+
+</body>
+</html>
